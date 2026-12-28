@@ -18,7 +18,7 @@
 export const AGREEMENT = {
   isPlaceholder: false,
 
-  version: "1.0",
+  version: "1.1",
   effectiveDate: "2026-10-08",
 
   // Header (as in the original document)
@@ -58,6 +58,10 @@ export const AGREEMENT = {
     {
       title: "Ownership of Equipment",
       text: "The Unit remains the sole property of TerraCharge at all times.",
+    },
+    {
+      title: "Screen Advertising",
+      text: "TerraCharge may display non-conflicting third-party advertising on the Unit's screen.",
     },
     {
       title: "Payment Details",

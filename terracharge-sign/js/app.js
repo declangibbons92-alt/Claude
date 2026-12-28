@@ -1,8 +1,8 @@
-import { AGREEMENT } from "./agreement.js?v=10";
-import { SignaturePad } from "./signature-pad.js?v=10";
-import { buildAgreementPdf } from "./pdf-builder.js?v=10";
-import { getTcSignature, saveTcSignature, deleteTcSignature } from "./signature-store.js?v=10";
-import { $, $$, on, escapeHtml, formatDateLong, isoLocalDate, makeReference, slug, vibrate } from "./util.js?v=10";
+import { AGREEMENT } from "./agreement.js?v=11";
+import { SignaturePad } from "./signature-pad.js?v=11";
+import { buildAgreementPdf } from "./pdf-builder.js?v=11";
+import { getTcSignature, saveTcSignature, deleteTcSignature } from "./signature-store.js?v=11";
+import { $, $$, on, escapeHtml, formatDateLong, isoLocalDate, makeReference, slug, vibrate } from "./util.js?v=11";
 
 /* ------------------------------------------------------------------ */
 /* State — held in memory only. Customer details and signatures are    */
@@ -367,7 +367,7 @@ async function renderPreview(blob) {
     host.innerHTML = `<p class="pad muted">Preview unavailable. Use “Save / Share PDF” to open it.</p>`;
     return;
   }
-  lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js?v=10";
+  lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js?v=11";
   const data = new Uint8Array(await blob.arrayBuffer());
   const pdf = await lib.getDocument({ data, isEvalSupported: false }).promise;
   const cssW = Math.min(host.clientWidth || window.innerWidth, 820) - 20;

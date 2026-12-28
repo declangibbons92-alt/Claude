@@ -3,8 +3,8 @@
  * One A4 page, laid out like TerraCharge's paper Unit Hosting Agreement.
  * No network access is needed.
  */
-import { AGREEMENT, fillTokens, segments } from "./agreement.js?v=10";
-import { formatDateLong, formatTime, tzLabel } from "./util.js?v=10";
+import { AGREEMENT, fillTokens, segments } from "./agreement.js?v=11";
+import { formatDateLong, formatTime, tzLabel } from "./util.js?v=11";
 
 const DARK = [15, 23, 20]; // #0F1714
 const GREEN = [61, 220, 78]; // #3DDC4E
@@ -131,7 +131,7 @@ function layout(r, k) {
   }
   y = HY + HH + 6 * k;
 
-  // ---------------- Parties + clauses 1–7 ----------------
+  // ---------------- Parties + clauses 1–8 ----------------
   const BODY = 10 * Math.max(k, 0.85);
   rich([{ text: "Parties  ", bold: true, color: GREEN_TEXT }, ...segments(fill(A.parties))], M, CW, BODY, { gap: 2.6 * k });
   A.clauses.forEach((c, i) => {

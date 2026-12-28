@@ -6,7 +6,7 @@ No accounts, no server and no tracking. Customer details and signatures stay in 
 
 ## Agreement wording
 
-`js/agreement.js` holds the **exact wording** of TerraCharge's *Unit Hosting Agreement*, copied from `TerraCharge_12_Month_Hosting_Agreement.pdf` (8 Oct 2026). It contains the Parties line and clauses 1–7: Purpose, Term (rolling), Exclusivity, Revenue Share, Ownership of Equipment, Payment Details and Ending the Agreement. There is no fixed 12-month term, even though the file name says "12 Month". The app inserts the venue name into the Parties line and 20% or 30% into Clause 4. Nothing else in the app contains contract wording.
+`js/agreement.js` holds the **exact wording** of TerraCharge's *Unit Hosting Agreement*, copied from `TerraCharge_12_Month_Hosting_Agreement.pdf` (8 Oct 2026). It contains the Parties line and clauses 1–8: Purpose, Term (rolling), Exclusivity, Revenue Share, Ownership of Equipment, Screen Advertising (added in v1.1), Payment Details and Ending the Agreement. There is no fixed 12-month term, even though the file name says "12 Month". The app inserts the venue name into the Parties line and 20% or 30% into Clause 4. Nothing else in the app contains contract wording.
 
 If the wording ever changes: edit `js/agreement.js`, bump `version`, and bump `CACHE_VERSION` in `sw.js`.
 
@@ -24,7 +24,7 @@ If the wording ever changes: edit `js/agreement.js`, bump `version`, and bump `C
 One A4 page, laid out like the paper agreement:
 - the header with the product photo
 - the Parties line with the venue name
-- clauses 1–7 with the agreed commission
+- clauses 1–8 with the agreed commission
 - the "Signed on behalf of TerraCharge Ltd" and "The Venue" tables (venue name, name, position, signature and date)
 
 A small reference line in the footer records:

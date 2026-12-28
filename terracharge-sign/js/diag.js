@@ -4,7 +4,7 @@
  * so a screenshot is enough to diagnose it. Tap the bar to hide it.
  */
 (function () {
-  window.TC_APP_VERSION = "v10";
+  window.TC_APP_VERSION = "v11";
   var shown = [];
   function report(msg) {
     msg = String(msg || "Unknown error");
