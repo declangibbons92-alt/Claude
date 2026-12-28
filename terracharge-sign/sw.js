@@ -5,10 +5,11 @@
  * - When online, files are fetched fresh first (short timeout) and the cache
  *   is refreshed, so updates apply straight away and old/new files never mix.
  * - If the network is slow, offline, or the Cloudflare Access login has
- *   expired (a redirect), the cached copy is used instead.
+ *   expired (a redirect), the cached copy is used instead. The home screen
+ *   then shows a "Sign in to update the app" button (see app.js).
  * Bump CACHE_VERSION whenever you change any file (e.g. the agreement text).
  */
-const CACHE_VERSION = "tc-sign-v11";
+const CACHE_VERSION = "tc-sign-v12";
 const NETWORK_TIMEOUT_MS = 3500;
 const ASSETS = [
   "./",
@@ -89,7 +90,11 @@ function usable(res) {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== "GET" || u.origin !== location.origin) return;
+  // Straight to the network, never the cache: the Cloudflare Access login
+  // pages, and the app's own "am I still signed in?" / "sign in" requests.
+  if (u.pathname.startsWith("/cdn-cgi/") || u.searchParams.has("tc-probe") || u.searchParams.has("tc-login")) return;
   const key = cacheKey(req);
 
   event.respondWith((async () => {

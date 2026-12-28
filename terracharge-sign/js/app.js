@@ -1,8 +1,8 @@
-import { AGREEMENT } from "./agreement.js?v=11";
-import { SignaturePad } from "./signature-pad.js?v=11";
-import { buildAgreementPdf } from "./pdf-builder.js?v=11";
-import { getTcSignature, saveTcSignature, deleteTcSignature } from "./signature-store.js?v=11";
-import { $, $$, on, escapeHtml, formatDateLong, isoLocalDate, makeReference, slug, vibrate } from "./util.js?v=11";
+import { AGREEMENT } from "./agreement.js?v=12";
+import { SignaturePad } from "./signature-pad.js?v=12";
+import { buildAgreementPdf } from "./pdf-builder.js?v=12";
+import { getTcSignature, saveTcSignature, deleteTcSignature } from "./signature-store.js?v=12";
+import { $, $$, on, escapeHtml, formatDateLong, isoLocalDate, makeReference, slug, vibrate } from "./util.js?v=12";
 
 /* ------------------------------------------------------------------ */
 /* State — held in memory only. Customer details and signatures are    */
@@ -367,7 +367,7 @@ async function renderPreview(blob) {
     host.innerHTML = `<p class="pad muted">Preview unavailable. Use “Save / Share PDF” to open it.</p>`;
     return;
   }
-  lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js?v=11";
+  lib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js?v=12";
   const data = new Uint8Array(await blob.arrayBuffer());
   const pdf = await lib.getDocument({ data, isEvalSupported: false }).promise;
   const cssW = Math.min(host.clientWidth || window.innerWidth, 820) - 20;
@@ -527,6 +527,29 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     if (current === "home") location.reload();
   });
   navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW registration failed", e));
+
+  // iPhone home-screen apps are often resumed rather than restarted, so also
+  // look for updates whenever the app comes back to the front.
+  const checkForUpdate = () => {
+    navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+    checkLogin();
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(); });
+  checkForUpdate();
+}
+
+// The site is behind Cloudflare Access. If the login has lapsed, updates
+// can't download and the app silently keeps running its saved copy, so
+// offer a sign-in button. (Offline: nothing to do, the saved copy is fine.)
+function checkLogin() {
+  if (!navigator.onLine) return;
+  fetch(`manifest.webmanifest?tc-probe=${Date.now()}`, { redirect: "manual", cache: "no-store", credentials: "include" })
+    .then((res) => {
+      const signedOut = res.type === "opaqueredirect" || res.status === 401 || res.status === 403;
+      const btn = $("#loginBtn");
+      if (btn) btn.hidden = !signedOut;
+    })
+    .catch(() => {});
 }
 
 refreshHome();
